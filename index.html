@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GummySport — Nutrition Sportive Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ── TOKENS ────────────────────────────────────────────── */
+    :root {
+      --bg-deep:       #060810;
+      --bg-base:       #0b0f1a;
+      --bg-elevated:   #111827;
+      --surface:       rgba(255,255,255,0.05);
+      --surface-hover: rgba(255,255,255,0.08);
+      --border:        rgba(255,255,255,0.09);
+      --border-glow:   rgba(132,204,22,0.4);
+      --fg:            #f0f4ff;
+      --fg-muted:      #94a3b8;
+      --accent:        #84cc16;     /* lime-400 — neon vert sport */
+      --accent-2:      #22d3ee;     /* cyan electric */
+      --accent-glow:   rgba(132,204,22,0.18);
+      --accent-2-glow: rgba(34,211,238,0.15);
+      --red:           #f43f5e;
+      --radius-sm:     12px;
+      --radius:        20px;
+      --radius-lg:     28px;
+      --ease:          cubic-bezier(0.16,1,0.3,1);
+      --font:          'Inter', system-ui, sans-serif;
+    }
+
+    /* ── RESET ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--bg-deep);
+      color: var(--fg);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    button { font-family: var(--font); cursor: pointer; border: none; background: none; }
+
+    /* ── SCROLLBAR ──────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-deep); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* ── AMBIENT BLOBS ──────────────────────────────────────── */
+    .blobs {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.12;
+      animation: float 18s ease-in-out infinite;
+    }
+    .blob-1 { width: 600px; height: 600px; background: var(--accent); top: -200px; left: -100px; animation-delay: 0s; }
+    .blob-2 { width: 500px; height: 500px; background: var(--accent-2); bottom: 10%; right: -150px; animation-delay: -6s; }
+    .blob-3 { width: 400px; height: 400px; background: var(--red); top: 40%; left: 30%; animation-delay: -12s; opacity: 0.07; }
+    @keyframes float {
+      0%, 100% { transform: translate(0,0) scale(1); }
+      33%       { transform: translate(40px,-60px) scale(1.05); }
+      66%       { transform: translate(-30px,40px) scale(0.97); }
+    }
+    @media (prefers-reduced-motion: reduce) { .blob { animation: none; } }
+
+    /* ── NAVBAR ─────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 max(24px, 5vw);
+      height: 68px;
+      background: rgba(6,8,16,0.7);
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s var(--ease);
+    }
+    .nav-logo {
+      font-size: 1.35rem; font-weight: 800; letter-spacing: -0.5px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .logo-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(1.3)} }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: .875rem; font-weight: 500; color: var(--fg-muted);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--fg); }
+    .nav-cta {
+      background: var(--accent);
+      color: #060810;
+      font-weight: 700;
+      font-size: .875rem;
+      padding: 10px 22px;
+      border-radius: 100px;
+      transition: box-shadow .25s var(--ease), transform .2s var(--ease);
+    }
+    .nav-cta:hover {
+      box-shadow: 0 0 24px var(--border-glow);
+      transform: translateY(-1px);
+    }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .nav-hamburger span { display: block; width: 24px; height: 2px; background: var(--fg); border-radius: 2px; transition: .3s; }
+
+    /* ── HERO ───────────────────────────────────────────────── */
+    .hero {
+      position: relative; z-index: 1;
+      min-height: 100dvh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px max(24px,6vw) 80px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px;
+      border-radius: 100px;
+      border: 1px solid var(--border-glow);
+      background: var(--accent-glow);
+      color: var(--accent);
+      font-size: .75rem; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      animation: fadeUp .6s var(--ease) both;
+    }
+    .hero-badge svg { width:14px; height:14px; }
+    .hero-title {
+      font-size: clamp(2.5rem, 8vw, 6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      max-width: 900px;
+      animation: fadeUp .7s var(--ease) .1s both;
+    }
+    .hero-title .highlight {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-subtitle {
+      margin-top: 24px;
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--fg-muted);
+      max-width: 560px;
+      line-height: 1.6;
+      animation: fadeUp .7s var(--ease) .2s both;
+    }
+    .hero-actions {
+      margin-top: 40px;
+      display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;
+      animation: fadeUp .7s var(--ease) .3s both;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent);
+      color: #060810;
+      font-weight: 800; font-size: 1rem;
+      padding: 16px 32px;
+      border-radius: 100px;
+      transition: box-shadow .3s var(--ease), transform .2s var(--ease);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 40px var(--border-glow), 0 8px 32px rgba(0,0,0,.5);
+      transform: translateY(-2px);
+    }
+    .btn-primary:active { transform: scale(.97); }
+    .btn-primary svg { width:18px; height:18px; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface);
+      color: var(--fg);
+      font-weight: 600; font-size: 1rem;
+      padding: 16px 32px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      transition: background .2s, border-color .2s, transform .2s var(--ease);
+    }
+    .btn-secondary:hover { background: var(--surface-hover); border-color: rgba(255,255,255,.18); transform: translateY(-2px); }
+    .hero-stats {
+      margin-top: 64px;
+      display: flex; flex-wrap: wrap; gap: 40px; justify-content: center;
+      animation: fadeUp .7s var(--ease) .4s both;
+    }
+    .stat { text-align: center; }
+    .stat-value { font-size: 2rem; font-weight: 800; color: var(--accent); line-height: 1; }
+    .stat-label { font-size: .8rem; color: var(--fg-muted); margin-top: 4px; letter-spacing: .04em; text-transform: uppercase; }
+
+    /* ── SECTION COMMONS ────────────────────────────────────── */
+    section { position: relative; z-index: 1; }
+    .section-inner { max-width: 1280px; margin: 0 auto; padding: 100px max(24px,6vw); }
+    .section-label {
+      display: inline-block;
+      font-size: .7rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 800; letter-spacing: -1px; line-height: 1.1;
+    }
+    .section-subtitle {
+      margin-top: 14px;
+      font-size: 1.05rem; color: var(--fg-muted); line-height: 1.6;
+      max-width: 540px;
+    }
+
+    /* ── PRODUCTS ───────────────────────────────────────────── */
+    .products-grid {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+    }
+    .product-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .product-card:hover { transform: translateY(-6px); }
+    .product-card:hover::before { opacity: 1; }
+    .card-citrus::before  { background: radial-gradient(circle at 50% 0%, rgba(250,204,21,.08), transparent 70%); }
+    .card-berry::before   { background: radial-gradient(circle at 50% 0%, rgba(192,38,211,.08), transparent 70%); }
+    .card-tropical::before{ background: radial-gradient(circle at 50% 0%, rgba(34,211,238,.08), transparent 70%); }
+    .card-citrus:hover  { border-color: rgba(250,204,21,.3); box-shadow: 0 20px 60px rgba(250,204,21,.1); }
+    .card-berry:hover   { border-color: rgba(192,38,211,.3); box-shadow: 0 20px 60px rgba(192,38,211,.1); }
+    .card-tropical:hover{ border-color: rgba(34,211,238,.3); box-shadow: 0 20px 60px rgba(34,211,238,.1); }
+
+    .product-emoji {
+      font-size: 3.5rem; margin-bottom: 16px;
+      display: block; line-height: 1;
+      filter: drop-shadow(0 0 16px currentColor);
+    }
+    .product-tag {
+      font-size: .68rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+    .tag-citrus   { background: rgba(250,204,21,.15); color: #fbbf24; }
+    .tag-berry    { background: rgba(192,38,211,.15); color: #d946ef; }
+    .tag-tropical { background: rgba(34,211,238,.15); color: #22d3ee; }
+
+    .product-name { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; }
+    .product-desc { font-size: .9rem; color: var(--fg-muted); line-height: 1.55; margin-bottom: 20px; }
+    .product-benefits {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      margin-bottom: 24px;
+    }
+    .benefit-chip {
+      font-size: .7rem; font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 100px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--border);
+      color: var(--fg-muted);
+    }
+    .product-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 20px; border-top: 1px solid var(--border);
+    }
+    .product-price { font-size: 1.4rem; font-weight: 800; color: var(--accent); }
+    .product-price span { font-size: .8rem; font-weight: 400; color: var(--fg-muted); }
+    .btn-add {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border: 1px solid var(--border-glow);
+      font-size: .85rem; font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 100px;
+      transition: background .2s, box-shadow .2s;
+    }
+    .btn-add:hover { background: var(--accent); color: #060810; box-shadow: 0 0 20px var(--border-glow); }
+
+    /* ── BENTO FEATURES ─────────────────────────────────────── */
+    .bento-grid {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 200px;
+      gap: 16px;
+    }
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      overflow: hidden;
+      position: relative;
+      transition: transform .3s var(--ease), border-color .3s;
+    }
+    .bento-card:hover { transform: scale(1.015); border-color: rgba(255,255,255,.14); }
+    .bento-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+    }
+    .bento-icon svg { width: 22px; height: 22px; }
+    .bento-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; line-height: 1.3; }
+    .bento-card p  { font-size: .85rem; color: var(--fg-muted); line-height: 1.55; }
+
+    /* spans */
+    .b-wide   { grid-column: span 2; }
+    .b-tall   { grid-row:    span 2; }
+    .b-wide-tall { grid-column: span 2; grid-row: span 2; }
+
+    /* accent per card */
+    .b-lime   { --c: var(--accent);   --bg: var(--accent-glow); }
+    .b-cyan   { --c: var(--accent-2); --bg: var(--accent-2-glow); }
+    .b-rose   { --c: #f43f5e;         --bg: rgba(244,63,94,.12); }
+    .b-violet { --c: #a78bfa;         --bg: rgba(167,139,250,.12); }
+    .b-orange { --c: #fb923c;         --bg: rgba(251,146,60,.12); }
+
+    .bento-icon { background: var(--bg); }
+    .bento-icon svg { color: var(--c); stroke: var(--c); }
+    .bento-card .stat-big {
+      font-size: 3rem; font-weight: 900; color: var(--c);
+      line-height: 1; letter-spacing: -2px;
+    }
+    .bento-bg-accent {
+      position: absolute; bottom: -20px; right: -20px;
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: var(--c);
+      opacity: .05;
+      filter: blur(20px);
+    }
+
+    /* Large feature card */
+    .bento-hero-card {
+      background: linear-gradient(135deg, rgba(132,204,22,.12), rgba(34,211,238,.08));
+      border-color: var(--border-glow);
+    }
+    .bento-hero-card h3 { font-size: 1.4rem; font-weight: 800; }
+    .progress-bars { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .progress-item { display: flex; flex-direction: column; gap: 4px; }
+    .progress-label { display: flex; justify-content: space-between; font-size: .75rem; color: var(--fg-muted); }
+    .progress-track { height: 6px; background: rgba(255,255,255,.08); border-radius: 3px; overflow: hidden; }
+    .progress-fill {
+      height: 100%; border-radius: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transform-origin: left;
+      animation: growBar 1.4s var(--ease) .6s both;
+    }
+    @keyframes growBar { from { transform: scaleX(0); } }
+
+    /* ── TESTIMONIALS ───────────────────────────────────────── */
+    .testimonials-section { background: var(--bg-base); }
+    .testimonials-grid {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .testimonial-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform .3s var(--ease), box-shadow .3s;
+    }
+    .testimonial-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+    .stars { display: flex; gap: 3px; margin-bottom: 16px; }
+    .stars svg { width: 16px; height: 16px; fill: #fbbf24; }
+    .t-quote { font-size: .95rem; color: var(--fg); line-height: 1.65; font-style: italic; margin-bottom: 20px; }
+    .t-quote::before { content: '"'; color: var(--accent); font-size: 1.4rem; line-height: .8; }
+    .t-author { display: flex; align-items: center; gap: 12px; }
+    .t-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 800;
+      flex-shrink: 0;
+    }
+    .t-name { font-size: .9rem; font-weight: 700; }
+    .t-role { font-size: .78rem; color: var(--fg-muted); margin-top: 2px; }
+
+    /* ── CTA BAND ───────────────────────────────────────────── */
+    .cta-band {
+      background: linear-gradient(135deg, rgba(132,204,22,.12), rgba(34,211,238,.08));
+      border-top: 1px solid var(--border-glow);
+      border-bottom: 1px solid var(--border-glow);
+    }
+    .cta-inner {
+      max-width: 800px; margin: 0 auto;
+      padding: 80px max(24px,6vw);
+      text-align: center;
+    }
+    .cta-inner h2 { font-size: clamp(1.8rem,5vw,2.8rem); font-weight: 800; letter-spacing: -1px; margin-bottom: 14px; }
+    .cta-inner p  { color: var(--fg-muted); font-size: 1.05rem; line-height: 1.6; margin-bottom: 36px; }
+    .cta-form {
+      display: flex; gap: 10px; max-width: 460px; margin: 0 auto;
+      flex-wrap: wrap; justify-content: center;
+    }
+    .cta-input {
+      flex: 1; min-width: 220px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      font-family: var(--font); font-size: .95rem;
+      padding: 14px 20px;
+      border-radius: 100px;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .cta-input::placeholder { color: var(--fg-muted); }
+    .cta-input:focus { border-color: var(--accent); }
+    .cta-form .btn-primary { flex-shrink: 0; }
+
+    /* ── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background: var(--bg-deep);
+      border-top: 1px solid var(--border);
+      position: relative; z-index: 1;
+    }
+    .footer-inner {
+      max-width: 1280px; margin: 0 auto;
+      padding: 60px max(24px,6vw) 40px;
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 40px;
+    }
+    .footer-brand p { color: var(--fg-muted); font-size: .875rem; line-height: 1.6; margin-top: 14px; max-width: 280px; }
+    .footer-socials { display: flex; gap: 10px; margin-top: 20px; }
+    .social-btn {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--fg-muted);
+      transition: border-color .2s, color .2s, background .2s;
+    }
+    .social-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+    .social-btn svg { width: 16px; height: 16px; }
+    .footer-col h4 { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col li a { font-size: .875rem; color: var(--fg-muted); transition: color .2s; }
+    .footer-col li a:hover { color: var(--fg); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding: 20px max(24px,6vw);
+      display: flex; flex-wrap: wrap; gap: 12px;
+      justify-content: space-between; align-items: center;
+      font-size: .78rem; color: var(--fg-muted);
+    }
+    .footer-bottom a { color: var(--accent); }
+
+    /* ── ANIMATIONS ─────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .bento-grid { grid-template-columns: repeat(2, 1fr); }
+      .b-wide, .b-wide-tall { grid-column: span 2; }
+      .b-tall { grid-row: span 1; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .bento-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+      .b-wide, .b-wide-tall, .b-tall { grid-column: span 1; grid-row: span 1; }
+      .progress-bars .progress-item:not(:first-child) { display: none; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .hero-stats { gap: 24px; }
+    }
+    @media (max-width: 480px) {
+      .footer-inner { grid-template-columns: 1fr; }
+      .hero-title { letter-spacing: -1px; }
+    }
+
+    /* ── MOBILE MENU ────────────────────────────────────────── */
+    .mobile-menu {
+      display: none;
+      position: fixed; inset: 0; z-index: 99;
+      background: rgba(6,8,16,.96);
+      backdrop-filter: blur(20px);
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 1.5rem; font-weight: 700; color: var(--fg);
+      transition: color .2s;
+    }
+    .mobile-menu a:hover { color: var(--accent); }
+    .mobile-close {
+      position: absolute; top: 22px; right: 24px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--fg); width: 40px; height: 40px;
+      border-radius: 50%; font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient blobs -->
+  <div class="blobs" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu navigation">
+    <button class="mobile-close" id="menuClose" aria-label="Fermer le menu">✕</button>
+    <a href="#produits">Produits</a>
+    <a href="#avantages">Avantages</a>
+    <a href="#avis">Avis</a>
+    <a href="#contact" class="btn-primary" style="border-radius:100px;">Commander</a>
+  </div>
+
+  <!-- Navbar -->
+  <nav role="navigation" aria-label="Navigation principale">
+    <a href="#" class="nav-logo" aria-label="GummySport — accueil">
+      <div class="logo-dot" aria-hidden="true"></div>
+      GummySport
+    </a>
+    <ul class="nav-links">
+      <li><a href="#produits">Produits</a></li>
+      <li><a href="#avantages">Avantages</a></li>
+      <li><a href="#avis">Témoignages</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#produits" class="nav-cta">Acheter maintenant</a>
+    <div class="nav-hamburger" id="menuOpen" role="button" tabindex="0" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <span class="hero-badge" aria-label="Nouveau">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      Nouvelle formule 2025
+    </span>
+    <h1 class="hero-title" id="hero-title">
+      Fuel ton <span class="highlight">potentiel</span><br/>avec nos gummies
+    </h1>
+    <p class="hero-subtitle">
+      Nutrition sportive de haute performance en format gummy. Goût premium, efficacité maximale — pour les athlètes qui refusent les compromis.
+    </p>
+    <div class="hero-actions">
+      <a href="#produits" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Découvrir les produits
+      </a>
+      <a href="#avantages" class="btn-secondary">En savoir plus</a>
+    </div>
+    <div class="hero-stats" aria-label="Chiffres clés">
+      <div class="stat">
+        <div class="stat-value" aria-label="Plus de 50 000 athlètes">50k+</div>
+        <div class="stat-label">Athlètes</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">100%</div>
+        <div class="stat-label">Naturel</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">4.9★</div>
+        <div class="stat-label">Note moyenne</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">3h</div>
+        <div class="stat-label">Livraison express</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="produits" aria-labelledby="products-title">
+    <div class="section-inner">
+      <span class="section-label reveal">Nos saveurs</span>
+      <h2 class="section-title reveal" id="products-title">Trois saveurs,<br/>une seule mission</h2>
+      <p class="section-subtitle reveal">Chaque formule est conçue pour répondre à un objectif précis : performance, récupération ou endurance.</p>
+      <div class="products-grid">
+
+        <!-- Citrus -->
+        <article class="product-card card-citrus reveal" tabindex="0" aria-label="Gummy Citrus Boost">
+          <span class="product-emoji" role="img" aria-label="Citron">🍋</span>
+          <span class="product-tag tag-citrus">Énergie</span>
+          <h3 class="product-name">Citrus Boost</h3>
+          <p class="product-desc">Énergie explosive avant l'entraînement. Caféine naturelle, vitamine C et électrolytes pour démarrer à fond.</p>
+          <div class="product-benefits" aria-label="Bénéfices">
+            <span class="benefit-chip">Pré-workout</span>
+            <span class="benefit-chip">Caféine</span>
+            <span class="benefit-chip">Vitamines</span>
+            <span class="benefit-chip">Zéro sucre</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price">29,90 € <span>/ pot</span></div>
+            <button class="btn-add" aria-label="Ajouter Citrus Boost au panier">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Ajouter
+            </button>
+          </div>
+        </article>
+
+        <!-- Berry -->
+        <article class="product-card card-berry reveal" tabindex="0" aria-label="Gummy Berry Recovery">
+          <span class="product-emoji" role="img" aria-label="Myrtille">🫐</span>
+          <span class="product-tag tag-berry">Récupération</span>
+          <h3 class="product-name">Berry Recovery</h3>
+          <p class="product-desc">Récupération musculaire accélérée. BCAA 2:1:1, antioxydants et magnésium pour les lendemains difficiles.</p>
+          <div class="product-benefits" aria-label="Bénéfices">
+            <span class="benefit-chip">Post-workout</span>
+            <span class="benefit-chip">BCAA</span>
+            <span class="benefit-chip">Magnésium</span>
+            <span class="benefit-chip">Antioxydants</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price">32,90 € <span>/ pot</span></div>
+            <button class="btn-add" style="--accent:var(--accent-2);--border-glow:rgba(34,211,238,.4);--accent-glow:rgba(34,211,238,.12);" aria-label="Ajouter Berry Recovery au panier">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Ajouter
+            </button>
+          </div>
+        </article>
+
+        <!-- Tropical -->
+        <article class="product-card card-tropical reveal" tabindex="0" aria-label="Gummy Tropical Endurance">
+          <span class="product-emoji" role="img" aria-label="Ananas">🍍</span>
+          <span class="product-tag tag-tropical">Endurance</span>
+          <h3 class="product-name">Tropical Endurance</h3>
+          <p class="product-desc">Carburant longue durée pour vos séances longues. Glucides complexes, bêta-alanine et vitamine B12.</p>
+          <div class="product-benefits" aria-label="Bénéfices">
+            <span class="benefit-chip">Intra-workout</span>
+            <span class="benefit-chip">Bêta-alanine</span>
+            <span class="benefit-chip">B12</span>
+            <span class="benefit-chip">Glucides</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price">27,90 € <span>/ pot</span></div>
+            <button class="btn-add" aria-label="Ajouter Tropical Endurance au panier">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Ajouter
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Features -->
+  <section id="avantages" aria-labelledby="features-title" style="background:var(--bg-base);">
+    <div class="section-inner">
+      <span class="section-label reveal">Pourquoi GummySport</span>
+      <h2 class="section-title reveal" id="features-title">La science derrière<br/>chaque gummy</h2>
+      <div class="bento-grid" role="list">
+
+        <!-- Large card: formula breakdown -->
+        <div class="bento-card bento-hero-card b-wide-tall b-lime reveal" role="listitem">
+          <div class="bento-icon" style="background:var(--accent-glow);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+          </div>
+          <h3>Formule scientifiquement dosée</h3>
+          <p style="font-size:.85rem;color:var(--fg-muted);margin-bottom:8px;">Chaque ingrédient est dosé pour une efficacité maximale.</p>
+          <div class="progress-bars" aria-label="Efficacité des ingrédients">
+            <div class="progress-item">
+              <div class="progress-label"><span>Caféine naturelle</span><span>200mg</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:90%" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="90%"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-label"><span>BCAA 2:1:1</span><span>5g</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:78%;animation-delay:.8s" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" aria-label="78%"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-label"><span>Électrolytes</span><span>350mg</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:65%;animation-delay:1s" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="65%"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-label"><span>Vitamines</span><span>B3/B6/B12</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:85%;animation-delay:1.2s" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="85%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 100% naturel -->
+        <div class="bento-card b-lime reveal" role="listitem">
+          <div class="bento-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>100% Naturel</h3>
+          <p>Aucun colorant artificiel. Ingrédients sourcés, testés en laboratoire.</p>
+          <div class="bento-bg-accent" aria-hidden="true"></div>
+        </div>
+
+        <!-- Stat: athlètes -->
+        <div class="bento-card b-cyan reveal" role="listitem">
+          <div class="bento-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <div class="stat-big" aria-label="50 000 athlètes">50k</div>
+          <p>athlètes nous font confiance</p>
+          <div class="bento-bg-accent" aria-hidden="true"></div>
+        </div>
+
+        <!-- Livraison -->
+        <div class="bento-card b-wide b-orange reveal" role="listitem">
+          <div class="bento-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <h3>Livraison ultra-rapide</h3>
+          <p>Expédition sous 24h. Livraison express disponible partout en France, Belgique et Suisse.</p>
+          <div class="bento-bg-accent" aria-hidden="true"></div>
+        </div>
+
+        <!-- Sans sucre -->
+        <div class="bento-card b-rose reveal" role="listitem">
+          <div class="bento-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          </div>
+          <h3>Zéro sucre ajouté</h3>
+          <p>Édulcorant naturel, indice glycémique bas.</p>
+          <div class="bento-bg-accent" aria-hidden="true"></div>
+        </div>
+
+        <!-- Vegan -->
+        <div class="bento-card b-violet reveal" role="listitem">
+          <div class="bento-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/><path d="M8 12l3 3 5-5"/></svg>
+          </div>
+          <h3>100% Vegan</h3>
+          <p>Pectine de fruit, sans gélatine animale.</p>
+          <div class="bento-bg-accent" aria-hidden="true"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="avis" aria-labelledby="testimonials-title" class="testimonials-section">
+    <div class="section-inner">
+      <span class="section-label reveal">Témoignages</span>
+      <h2 class="section-title reveal" id="testimonials-title">Ils ont testé,<br/>ils sont convaincus</h2>
+      <div class="testimonials-grid">
+
+        <article class="testimonial-card reveal" aria-label="Avis de Lucas M.">
+          <div class="stars" aria-label="5 étoiles sur 5">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="t-quote">Le Citrus Boost avant chaque séance, c'est un game-changer. Je sens la différence sur mes performances en salle dès la première semaine.</p>
+          <div class="t-author">
+            <div class="t-avatar" style="background:rgba(250,204,21,.15);color:#fbbf24;" aria-hidden="true">LM</div>
+            <div>
+              <div class="t-name">Lucas M.</div>
+              <div class="t-role">Bodybuilder · Paris</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card reveal" aria-label="Avis de Sarah K.">
+          <div class="stars" aria-label="5 étoiles sur 5">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="t-quote">Je cours des marathons et le Tropical Endurance m'accompagne sur tous mes longues distances. Le goût est délicieux et pas d'estomac perturbé !</p>
+          <div class="t-author">
+            <div class="t-avatar" style="background:rgba(34,211,238,.15);color:#22d3ee;" aria-hidden="true">SK</div>
+            <div>
+              <div class="t-name">Sarah K.</div>
+              <div class="t-role">Marathonienne · Lyon</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card reveal" aria-label="Avis de Thomas R.">
+          <div class="stars" aria-label="5 étoiles sur 5">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="t-quote">Berry Recovery après chaque entraînement cross-fit. Mes courbatures ont diminué de moitié. La qualité des ingrédients est vraiment au rendez-vous.</p>
+          <div class="t-author">
+            <div class="t-avatar" style="background:rgba(192,38,211,.15);color:#d946ef;" aria-hidden="true">TR</div>
+            <div>
+              <div class="t-name">Thomas R.</div>
+              <div class="t-role">CrossFit Athlète · Bordeaux</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Band -->
+  <section id="contact" class="cta-band" aria-labelledby="cta-title">
+    <div class="cta-inner">
+      <h2 id="cta-title">Prêt à passer<br/>au niveau supérieur ?</h2>
+      <p>Rejoins 50 000 athlètes qui ont déjà transformé leur routine nutritionnelle. Abonne-toi et reçois <strong style="color:var(--accent)">-15% sur ta première commande.</strong></p>
+      <form class="cta-form" aria-label="Formulaire inscription newsletter" onsubmit="handleSubmit(event)">
+        <label for="email-input" class="sr-only">Votre adresse e-mail</label>
+        <input
+          type="email"
+          id="email-input"
+          class="cta-input"
+          placeholder="ton@email.com"
+          required
+          autocomplete="email"
+          aria-required="true"
+        />
+        <button type="submit" class="btn-primary">
+          Je profite des -15%
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </form>
+      <p id="form-feedback" style="margin-top:14px;font-size:.85rem;color:var(--accent);min-height:20px;" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo" aria-label="GummySport">
+          <div class="logo-dot" aria-hidden="true"></div>
+          GummySport
+        </div>
+        <p>Nutrition sportive premium en format gummy. Conçu pour les athlètes qui visent l'excellence.</p>
+        <div class="footer-socials" aria-label="Réseaux sociaux">
+          <a href="#" class="social-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Produits">
+        <h4>Produits</h4>
+        <ul>
+          <li><a href="#produits">Citrus Boost</a></li>
+          <li><a href="#produits">Berry Recovery</a></li>
+          <li><a href="#produits">Tropical Endurance</a></li>
+          <li><a href="#">Pack Découverte</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Entreprise">
+        <h4>Entreprise</h4>
+        <ul>
+          <li><a href="#">Notre histoire</a></li>
+          <li><a href="#">Laboratoire</a></li>
+          <li><a href="#">Ambassadeurs</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Support">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Livraison & retours</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">CGV</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 GummySport. Tous droits réservés.</span>
+      <span>Fait avec ❤️ pour les athlètes · <a href="#">Confidentialité</a> · <a href="#">Mentions légales</a></span>
+    </div>
+  </footer>
+
+  <!-- Screen-reader only utility -->
+  <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+
+  <script>
+    /* ── Scroll reveal ─────────────────────────────────────── */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 60);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ── Mobile menu ───────────────────────────────────────── */
+    const menuOpen  = document.getElementById('menuOpen');
+    const menuClose = document.getElementById('menuClose');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuOpen.addEventListener('click',  () => { mobileMenu.classList.add('open'); document.body.style.overflow = 'hidden'; });
+    menuOpen.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' ') menuOpen.click(); });
+    menuClose.addEventListener('click', () => { mobileMenu.classList.remove('open'); document.body.style.overflow = ''; });
+
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => { mobileMenu.classList.remove('open'); document.body.style.overflow = ''; });
+    });
+
+    /* ── CTA form ──────────────────────────────────────────── */
+    function handleSubmit(e) {
+      e.preventDefault();
+      const feedback = document.getElementById('form-feedback');
+      const btn = e.target.querySelector('button[type=submit]');
+      btn.textContent = 'Envoi…';
+      btn.disabled = true;
+      setTimeout(() => {
+        feedback.textContent = '✓ Super ! Vérifie ton email pour obtenir ton code -15%.';
+        btn.textContent = 'Inscrit !';
+        e.target.reset();
+      }, 1200);
+    }
+
+    /* ── Add to cart micro feedback ────────────────────────── */
+    document.querySelectorAll('.btn-add').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const original = this.innerHTML;
+        this.innerHTML = '✓ Ajouté';
+        this.style.background = 'var(--accent)';
+        this.style.color = '#060810';
+        setTimeout(() => {
+          this.innerHTML = original;
+          this.style.background = '';
+          this.style.color = '';
+        }, 1800);
+      });
+    });
+
+    /* ── Nav scroll style ──────────────────────────────────── */
+    window.addEventListener('scroll', () => {
+      document.querySelector('nav').style.background =
+        window.scrollY > 60 ? 'rgba(6,8,16,0.92)' : 'rgba(6,8,16,0.7)';
+    }, { passive: true });
+  </script>
+</body>
+</html>
