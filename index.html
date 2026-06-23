@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NINETY — Stay in the Game</title>
+  <meta name="description" content="NINETY est une marque française de nutrition sportive premium. START · FLOW · RESET. La routine en 90 jours pour rester dans le jeu." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --cream:       #F5F2EC;
+      --cream-dark:  #EDE9E1;
+      --black:       #0D0D0D;
+      --black-soft:  #1A1A1A;
+      --white:       #FFFFFF;
+      --green:       #5C7A5C;
+      --green-light: #C8D9C8;
+      --peach:       #F0C9B8;
+      --peach-light: #F8E8E0;
+      --grey:        #8A8A8A;
+      --grey-light:  #D4D0C8;
+
+      --ff-serif: 'Fraunces', Georgia, serif;
+      --ff-sans:  'Inter', system-ui, sans-serif;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+      --nav-h: 64px;
+    }
+
+    /* ─── RESET ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--cream);
+      color: var(--black);
+      font-family: var(--ff-sans);
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    ul { list-style: none; }
+
+    /* ─── UTILITIES ──────────────────────────────────────── */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); border: 0;
+    }
+    .container {
+      width: min(100%, 1280px);
+      margin-inline: auto;
+      padding-inline: clamp(24px, 5vw, 80px);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+    }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* ─── NAV ─────────────────────────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      transition: background 0.4s var(--ease-out), backdrop-filter 0.4s;
+    }
+    .nav.scrolled {
+      background: rgba(245, 242, 236, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--grey-light);
+    }
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .nav__logo {
+      font-family: var(--ff-sans);
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+    .nav__links {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+    }
+    .nav__links a {
+      font-size: 0.8125rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--black);
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    .nav__links a:hover { opacity: 1; }
+    .nav__cta {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 22px;
+      background: var(--black);
+      color: var(--white);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.2s var(--ease-out);
+    }
+    .nav__cta:hover {
+      background: var(--black-soft);
+      transform: translateY(-1px);
+    }
+    .nav__burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      width: 28px;
+      padding: 8px 0;
+    }
+    .nav__burger span {
+      display: block;
+      height: 1.5px;
+      background: var(--black);
+      transition: transform 0.3s var(--ease-out), opacity 0.3s;
+    }
+    .nav__burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav__burger.open span:nth-child(2) { opacity: 0; }
+    .nav__burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .nav__mobile {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--cream);
+      z-index: 99;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      padding: 80px 40px;
+    }
+    .nav__mobile.open { display: flex; }
+    .nav__mobile a {
+      font-family: var(--ff-serif);
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 300;
+      letter-spacing: -0.01em;
+    }
+    .nav__mobile .nav__cta {
+      font-family: var(--ff-sans);
+      font-size: 0.9rem;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .nav__links { display: none; }
+      .nav__cta.desktop { display: none; }
+      .nav__burger { display: flex; }
+    }
+
+    /* ─── HERO ───────────────────────────────────────────── */
+    .hero {
+      min-height: 100dvh;
+      padding-top: var(--nav-h);
+      display: grid;
+      grid-template-rows: 1fr auto;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero__bg-number {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--ff-serif);
+      font-size: clamp(200px, 35vw, 480px);
+      font-weight: 300;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--grey-light);
+      text-stroke: 1px var(--grey-light);
+      letter-spacing: -0.05em;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0.6;
+    }
+    .hero__inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(60px, 10vh, 120px) 0 40px;
+    }
+    .hero__eyebrow {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 1s var(--ease-out) 0.2s forwards;
+    }
+    .hero__headline {
+      font-family: var(--ff-serif);
+      font-size: clamp(3rem, 9vw, 9.5rem);
+      font-weight: 300;
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      max-width: 16ch;
+      opacity: 0;
+      animation: fadeUp 1.2s var(--ease-out) 0.4s forwards;
+    }
+    .hero__headline em {
+      font-style: italic;
+      color: var(--green);
+    }
+    .hero__sub {
+      margin-top: 40px;
+      font-size: clamp(1rem, 1.5vw, 1.25rem);
+      font-weight: 300;
+      color: var(--black);
+      opacity: 0;
+      max-width: 45ch;
+      line-height: 1.65;
+      animation: fadeUp 1s var(--ease-out) 0.7s forwards;
+    }
+    .hero__actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 48px;
+      opacity: 0;
+      animation: fadeUp 1s var(--ease-out) 0.9s forwards;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 36px;
+      background: var(--black);
+      color: var(--white);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: transform 0.25s var(--ease-out), background 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); background: var(--black-soft); }
+    .btn-ghost {
+      font-size: 0.875rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--black);
+      border-bottom: 1px solid var(--black);
+      padding-bottom: 2px;
+      transition: opacity 0.2s;
+    }
+    .btn-ghost:hover { opacity: 0.6; }
+    .hero__bottom {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 32px 0 48px;
+      border-top: 1px solid var(--grey-light);
+      opacity: 0;
+      animation: fadeUp 1s var(--ease-out) 1.1s forwards;
+    }
+    .hero__stats {
+      display: flex;
+      gap: clamp(32px, 5vw, 80px);
+    }
+    .hero__stat-num {
+      font-family: var(--ff-serif);
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .hero__stat-label {
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-top: 6px;
+    }
+    .hero__scroll {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--grey);
+    }
+    .hero__scroll-line {
+      width: 1px;
+      height: 40px;
+      background: var(--grey-light);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero__scroll-line::after {
+      content: '';
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--green);
+      animation: scrollLine 2s var(--ease-in-out) infinite 1.5s;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes scrollLine {
+      0%   { top: -100%; }
+      100% { top: 100%; }
+    }
+
+    /* ─── MARQUEE ────────────────────────────────────────── */
+    .marquee-wrap {
+      overflow: hidden;
+      background: var(--black);
+      padding: 18px 0;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      padding-right: 40px;
+      white-space: nowrap;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+    .marquee-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTION COMMONS ──────────────────────────────── */
+    .section { padding: clamp(80px, 12vw, 160px) 0; }
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-family: var(--ff-serif);
+      font-size: clamp(2.25rem, 5vw, 5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .section-title em { font-style: italic; }
+
+    /* ─── PAIN POINTS ──────────────────────────────────── */
+    .pain {
+      background: var(--black);
+      color: var(--white);
+    }
+    .pain__header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: end;
+      margin-bottom: clamp(60px, 8vw, 100px);
+    }
+    .pain .section-label { color: var(--green-light); }
+    .pain .section-title { color: var(--white); }
+    .pain__intro {
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+      max-width: 42ch;
+      align-self: end;
+    }
+    .pain__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2px;
+    }
+    .pain__card {
+      padding: 40px 36px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: background 0.3s var(--ease-out), border-color 0.3s;
+      cursor: default;
+    }
+    .pain__card:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.15);
+    }
+    .pain__card-num {
+      font-family: var(--ff-serif);
+      font-size: 0.85rem;
+      color: var(--green-light);
+      letter-spacing: 0.05em;
+      margin-bottom: 20px;
+    }
+    .pain__card-text {
+      font-family: var(--ff-serif);
+      font-size: clamp(1.25rem, 2vw, 1.6rem);
+      font-weight: 300;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+    .pain__card-sub {
+      margin-top: 16px;
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .pain__header { grid-template-columns: 1fr; gap: 20px; }
+    }
+
+    /* ─── METHOD ─────────────────────────────────────────── */
+    .method {
+      background: var(--cream);
+    }
+    .method__header {
+      text-align: center;
+      margin-bottom: clamp(64px, 10vw, 120px);
+    }
+    .method__header .section-title { max-width: 20ch; margin: 0 auto; }
+    .method__steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .method__step {
+      position: relative;
+      padding: 64px 48px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      transition: background 0.35s var(--ease-out);
+    }
+    .method__step:hover { background: var(--cream-dark); }
+    .method__step-accent {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 3px;
+    }
+    .method__step--start .method__step-accent { background: var(--peach); }
+    .method__step--flow  .method__step-accent { background: var(--green); }
+    .method__step--reset .method__step-accent { background: var(--green-light); }
+
+    .method__step-tag {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .method__step--start .method__step-tag { color: var(--peach); filter: saturate(2) brightness(0.75); }
+    .method__step--flow  .method__step-tag { color: var(--green); }
+    .method__step--reset .method__step-tag { color: var(--green); opacity: 0.7; }
+
+    .method__step-name {
+      font-family: var(--ff-serif);
+      font-size: clamp(2.5rem, 4.5vw, 5rem);
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .method__step-timing {
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--grey);
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+    .method__step-body {
+      font-size: 0.9375rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--black);
+      opacity: 0.75;
+      margin-bottom: 36px;
+    }
+
+    /* Product pill in method */
+    .method__product-pill {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .method__product-visual {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ff-serif);
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .method__step--start .method__product-visual {
+      background: var(--peach-light);
+      color: var(--black);
+    }
+    .method__step--flow .method__product-visual {
+      background: var(--green-light);
+      color: var(--black);
+    }
+    .method__step--reset .method__product-visual {
+      background: var(--cream-dark);
+      border: 1px solid var(--grey-light);
+      color: var(--black);
+    }
+    .method__step-gummies {
+      font-size: 0.75rem;
+      color: var(--grey);
+      letter-spacing: 0.05em;
+    }
+    .method__divider {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .method__steps {
+        grid-template-columns: 1fr;
+      }
+      .method__step {
+        padding: 48px 32px;
+        border-top: 1px solid var(--grey-light);
+      }
+      .method__step:first-child { border-top: none; }
+    }
+
+    /* ─── PRODUCTS ─────────────────────────────────────── */
+    .products {
+      background: var(--cream-dark);
+    }
+    .products__header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: clamp(60px, 8vw, 100px);
+    }
+    .products__header-right {
+      font-size: 0.875rem;
+      font-weight: 300;
+      color: var(--grey);
+      max-width: 36ch;
+      line-height: 1.65;
+      text-align: right;
+    }
+    .products__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(16px, 2vw, 24px);
+    }
+    .product-card {
+      background: var(--cream);
+      border: 1px solid var(--grey-light);
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.1);
+    }
+    .product-card__visual {
+      height: clamp(240px, 30vw, 360px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card--start .product-card__visual { background: var(--peach-light); }
+    .product-card--flow  .product-card__visual { background: var(--green-light); }
+    .product-card--reset .product-card__visual { background: var(--cream-dark); }
+
+    .product-card__jar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.4s var(--ease-out);
+    }
+    .product-card:hover .product-card__jar { transform: scale(1.04) translateY(-4px); }
+
+    /* SVG Jar Illustration */
+    .jar-svg { width: clamp(120px, 16vw, 180px); }
+
+    .product-card__badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      background: var(--black);
+      color: var(--white);
+      border-radius: 1px;
+    }
+
+    .product-card__body {
+      padding: 32px 32px 36px;
+    }
+    .product-card__name {
+      font-family: var(--ff-serif);
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .product-card__timing {
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 20px;
+    }
+    .product-card__desc {
+      font-size: 0.875rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--black);
+      opacity: 0.65;
+      margin-bottom: 28px;
+    }
+    .product-card__benefits {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+    .product-card__benefit {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8125rem;
+      font-weight: 400;
+      color: var(--black);
+      opacity: 0.8;
+    }
+    .benefit-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .product-card--start .benefit-dot { background: var(--peach); filter: saturate(2) brightness(0.7); }
+    .product-card--flow  .benefit-dot { background: var(--green); }
+    .product-card--reset .benefit-dot { background: var(--green-light); filter: brightness(0.75); }
+
+    .product-card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 20px;
+      border-top: 1px solid var(--grey-light);
+    }
+    .product-card__price {
+      font-family: var(--ff-serif);
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: -0.01em;
+    }
+    .product-card__qty {
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--grey);
+      text-transform: uppercase;
+    }
+    .product-card__add {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: var(--black);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 1px;
+      transition: transform 0.2s var(--ease-out), background 0.2s;
+    }
+    .product-card__add:hover { transform: translateY(-1px); background: var(--black-soft); }
+
+    @media (max-width: 900px) {
+      .products__header { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .products__header-right { text-align: left; }
+      .products__grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── PROMISE (90 days) ─────────────────────────────── */
+    .promise {
+      background: var(--cream);
+      overflow: hidden;
+    }
+    .promise__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(60px, 8vw, 120px);
+      align-items: center;
+    }
+    .promise__content {}
+    .promise__big-num {
+      font-family: var(--ff-serif);
+      font-size: clamp(7rem, 18vw, 16rem);
+      font-weight: 300;
+      letter-spacing: -0.05em;
+      line-height: 0.85;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--grey-light);
+      text-stroke: 1.5px var(--grey-light);
+      margin-bottom: 40px;
+      user-select: none;
+    }
+    .promise__title {
+      font-family: var(--ff-serif);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+    }
+    .promise__body {
+      font-size: clamp(0.9375rem, 1.2vw, 1.0625rem);
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--black);
+      opacity: 0.7;
+      max-width: 50ch;
+      margin-bottom: 40px;
+    }
+    .promise__timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .promise__phase {
+      display: flex;
+      gap: 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--grey-light);
+      transition: background 0.2s;
+    }
+    .promise__phase:last-child { border-bottom: none; }
+    .promise__phase-num {
+      font-family: var(--ff-serif);
+      font-size: 0.8rem;
+      color: var(--green);
+      letter-spacing: 0.05em;
+      padding-top: 2px;
+      flex-shrink: 0;
+      width: 36px;
+    }
+    .promise__phase-content {}
+    .promise__phase-title {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+    .promise__phase-desc {
+      font-size: 0.8125rem;
+      font-weight: 300;
+      color: var(--grey);
+      line-height: 1.6;
+    }
+    .promise__visual {
+      position: relative;
+    }
+    .promise__visual-bg {
+      background: var(--cream-dark);
+      border: 1px solid var(--grey-light);
+      border-radius: 4px;
+      aspect-ratio: 3/4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .promise__visual-manifesto {
+      font-family: var(--ff-serif);
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      text-align: center;
+      padding: 40px;
+    }
+    .promise__visual-manifesto em { font-style: italic; color: var(--green); }
+    .promise__visual-badge {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--black);
+      color: var(--white);
+      padding: 12px 28px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      border-radius: 1px;
+    }
+
+    @media (max-width: 900px) {
+      .promise__inner { grid-template-columns: 1fr; }
+      .promise__visual { order: -1; }
+    }
+
+    /* ─── TESTIMONIALS ──────────────────────────────────── */
+    .testimonials {
+      background: var(--black);
+      color: var(--white);
+    }
+    .testimonials__header {
+      text-align: center;
+      margin-bottom: clamp(60px, 8vw, 100px);
+    }
+    .testimonials .section-label { color: var(--green-light); }
+    .testimonials .section-title { color: var(--white); }
+    .testimonials__grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 2px;
+    }
+    .testi-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: background 0.3s var(--ease-out);
+    }
+    .testi-card:hover { background: rgba(255,255,255,0.07); }
+    .testi-card--featured {
+      grid-row: 1 / 3;
+      background: rgba(92, 122, 92, 0.15);
+      border-color: rgba(92, 122, 92, 0.3);
+    }
+    .testi-card--featured:hover { background: rgba(92, 122, 92, 0.22); }
+    .testi-stars {
+      display: flex;
+      gap: 4px;
+    }
+    .star {
+      width: 14px;
+      height: 14px;
+      fill: var(--green-light);
+    }
+    .testi-quote {
+      font-family: var(--ff-serif);
+      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      font-weight: 300;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+    }
+    .testi-card--featured .testi-quote {
+      font-size: clamp(1.35rem, 2.5vw, 2rem);
+    }
+    .testi-author {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .testi-author-name {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--white);
+    }
+    .testi-author-meta {
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.05em;
+    }
+    .testi-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 1px;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      width: fit-content;
+    }
+
+    @media (max-width: 900px) {
+      .testimonials__grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+      .testi-card--featured { grid-row: auto; }
+    }
+
+    /* ─── BUNDLE / CTA ──────────────────────────────────── */
+    .bundle {
+      background: var(--cream);
+    }
+    .bundle__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(60px, 8vw, 120px);
+      align-items: center;
+    }
+    .bundle__visual {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+    .bundle__products-row {
+      display: flex;
+      gap: 16px;
+    }
+    .bundle__product-card {
+      flex: 1;
+      background: var(--cream-dark);
+      border: 1px solid var(--grey-light);
+      border-radius: 3px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+      transition: transform 0.3s var(--ease-out);
+    }
+    .bundle__product-card:hover { transform: translateY(-4px); }
+    .bundle__product-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .bundle__product-circle--start { background: var(--peach-light); color: var(--black); }
+    .bundle__product-circle--flow  { background: var(--green-light); color: var(--black); }
+    .bundle__product-circle--reset { background: var(--cream-dark); border: 1px solid var(--grey-light); color: var(--black); }
+    .bundle__product-name {
+      font-family: var(--ff-serif);
+      font-size: 1.1rem;
+      font-weight: 300;
+    }
+    .bundle__product-sub {
+      font-size: 0.7rem;
+      font-weight: 300;
+      color: var(--grey);
+      letter-spacing: 0.05em;
+    }
+    .bundle__arrow {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+    .bundle__total {
+      background: var(--black);
+      color: var(--white);
+      border-radius: 3px;
+      padding: 28px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .bundle__total-label {
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      margin-bottom: 4px;
+    }
+    .bundle__total-price {
+      font-family: var(--ff-serif);
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+    }
+    .bundle__total-save {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--green-light);
+      letter-spacing: 0.05em;
+    }
+
+    .bundle__content {}
+    .bundle__promise-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin: 36px 0;
+    }
+    .bundle__promise-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .bundle__promise-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .bundle__promise-text {
+      font-size: 0.9375rem;
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--black);
+      opacity: 0.8;
+    }
+    .bundle__cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .btn-large {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px 40px;
+      background: var(--black);
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      width: 100%;
+      transition: transform 0.25s var(--ease-out), background 0.2s;
+    }
+    .btn-large:hover { transform: translateY(-2px); background: var(--black-soft); }
+    .bundle__note {
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: var(--grey);
+      text-align: center;
+      letter-spacing: 0.03em;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .bundle__inner { grid-template-columns: 1fr; }
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    .footer {
+      background: var(--black);
+      color: var(--white);
+      padding: clamp(60px, 8vw, 100px) 0 40px;
+    }
+    .footer__top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 60px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer__brand-name {
+      font-family: var(--ff-sans);
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .footer__brand-tagline {
+      font-family: var(--ff-serif);
+      font-size: 1.1rem;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+    .footer__social {
+      display: flex;
+      gap: 16px;
+    }
+    .footer__social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50%;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .footer__social-link:hover {
+      border-color: rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.05);
+    }
+    .footer__col-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 20px;
+    }
+    .footer__col-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .footer__col-links a {
+      font-size: 0.875rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      transition: color 0.2s;
+    }
+    .footer__col-links a:hover { color: var(--white); }
+    .footer__bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 32px;
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.05em;
+    }
+    .footer__bottom a { color: rgba(255,255,255,0.3); transition: color 0.2s; }
+    .footer__bottom a:hover { color: rgba(255,255,255,0.7); }
+
+    @media (max-width: 900px) {
+      .footer__top { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .footer__bottom { flex-direction: column; gap: 12px; text-align: center; }
+    }
+    @media (max-width: 540px) {
+      .footer__top { grid-template-columns: 1fr; }
+    }
+
+    /* ─── BANNER ─────────────────────────────────────────── */
+    .banner {
+      background: var(--green);
+      padding: 16px 0;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white);
+      position: relative;
+      z-index: 101;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ── ANNOUNCEMENT BANNER ───────────────────────── -->
+  <div class="banner" role="banner">
+    Lancement — Livraison offerte dès 60 € · La méthode 90 jours
+  </div>
+
+  <!-- ── NAV ───────────────────────────────────────── -->
+  <nav class="nav" id="nav" role="navigation" aria-label="Navigation principale">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="/" class="nav__logo" aria-label="NINETY — Accueil">NINETY</a>
+        <ul class="nav__links" role="list">
+          <li><a href="#method">La Méthode</a></li>
+          <li><a href="#products">Produits</a></li>
+          <li><a href="#promise">90 Jours</a></li>
+          <li><a href="#testimonials">Avis</a></li>
+        </ul>
+        <a href="#bundle" class="nav__cta desktop">Commander</a>
+        <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="nav__mobile" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu mobile">
+    <a href="#method"      class="nav__mobile-link">La Méthode</a>
+    <a href="#products"    class="nav__mobile-link">Produits</a>
+    <a href="#promise"     class="nav__mobile-link">90 Jours</a>
+    <a href="#testimonials" class="nav__mobile-link">Avis</a>
+    <a href="#bundle" class="nav__cta">Commander</a>
+  </div>
+
+  <!-- ── HERO ──────────────────────────────────────── -->
+  <section class="hero" aria-label="Hero">
+    <div class="hero__bg-number" aria-hidden="true">90</div>
+    <div class="container">
+      <div class="hero__inner">
+        <p class="hero__eyebrow">Nutrition sportive · France</p>
+        <h1 class="hero__headline">
+          Stay<br><em>in the</em><br>Game.
+        </h1>
+        <p class="hero__sub">
+          La plupart des sportifs n'arrêtent pas par manque de motivation.<br>
+          Ils arrêtent parce que leur corps ne suit plus.
+          NINETY change ça.
+        </p>
+        <div class="hero__actions">
+          <a href="#bundle" class="btn-primary">
+            Commencer la méthode
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#method" class="btn-ghost">Découvrir la méthode</a>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="hero__bottom">
+        <div class="hero__stats">
+          <div>
+            <div class="hero__stat-num">90</div>
+            <div class="hero__stat-label">Jours de routine</div>
+          </div>
+          <div>
+            <div class="hero__stat-num">3</div>
+            <div class="hero__stat-label">Produits · START FLOW RESET</div>
+          </div>
+          <div>
+            <div class="hero__stat-num">30</div>
+            <div class="hero__stat-label">Gummies par produit</div>
+          </div>
+        </div>
+        <div class="hero__scroll" aria-hidden="true">
+          <div class="hero__scroll-line"></div>
+          <span>Scroll</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MARQUEE ────────────────────────────────────── -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track">
+      <!-- duplicated for seamless loop -->
+      <div class="marquee-item"><span>START</span><span class="marquee-dot"></span><span>FLOW</span><span class="marquee-dot"></span><span>RESET</span><span class="marquee-dot"></span><span>STAY IN THE GAME</span><span class="marquee-dot"></span><span>90 JOURS</span><span class="marquee-dot"></span><span>ENCORE DEMAIN</span><span class="marquee-dot"></span><span>RUNNING · HYROX · CROSSFIT · TRAIL · PADEL</span><span class="marquee-dot"></span></div>
+      <div class="marquee-item"><span>START</span><span class="marquee-dot"></span><span>FLOW</span><span class="marquee-dot"></span><span>RESET</span><span class="marquee-dot"></span><span>STAY IN THE GAME</span><span class="marquee-dot"></span><span>90 JOURS</span><span class="marquee-dot"></span><span>ENCORE DEMAIN</span><span class="marquee-dot"></span><span>RUNNING · HYROX · CROSSFIT · TRAIL · PADEL</span><span class="marquee-dot"></span></div>
+    </div>
+  </div>
+
+  <!-- ── PAIN POINTS ────────────────────────────────── -->
+  <section class="pain section" id="pain" aria-labelledby="pain-heading">
+    <div class="container">
+      <div class="pain__header">
+        <div>
+          <p class="section-label reveal">Ce que vous ressentez</p>
+          <h2 class="section-title reveal reveal-delay-1" id="pain-heading">
+            Le corps<br><em>qui ne<br>suit plus.</em>
+          </h2>
+        </div>
+        <p class="pain__intro reveal reveal-delay-2">
+          Ce n'est pas un manque de motivation.
+          C'est votre corps qui vous envoie des signaux.
+          NINETY a été conçu pour chacun d'eux.
+        </p>
+      </div>
+      <div class="pain__grid">
+        <div class="pain__card reveal">
+          <div class="pain__card-num">01</div>
+          <p class="pain__card-text">"Je termine mes séances complètement vidé."</p>
+          <p class="pain__card-sub">Vos réserves d'énergie s'épuisent avant la fin. START vous prépare à aller au bout.</p>
+        </div>
+        <div class="pain__card reveal reveal-delay-1">
+          <div class="pain__card-num">02</div>
+          <p class="pain__card-text">"Je manque d'énergie après le travail."</p>
+          <p class="pain__card-sub">La journée a tout pris. La séance du soir devient une bataille. Plus pour longtemps.</p>
+        </div>
+        <div class="pain__card reveal reveal-delay-2">
+          <div class="pain__card-num">03</div>
+          <p class="pain__card-text">"Mes jambes récupèrent trop lentement."</p>
+          <p class="pain__card-sub">Les courbatures durent plus longtemps que prévu. RESET accélère la récupération musculaire.</p>
+        </div>
+        <div class="pain__card reveal reveal-delay-3">
+          <div class="pain__card-num">04</div>
+          <p class="pain__card-text">"Je dors mal après les entraînements."</p>
+          <p class="pain__card-sub">L'effort intense perturbe votre sommeil. Pourtant c'est là que tout se répare.</p>
+        </div>
+        <div class="pain__card reveal">
+          <div class="pain__card-num">05</div>
+          <p class="pain__card-text">"Je me déshydrate pendant mes séances."</p>
+          <p class="pain__card-sub">Pas assez de minéraux. La performance chute. FLOW vous maintient à niveau tout au long de l'effort.</p>
+        </div>
+        <div class="pain__card reveal reveal-delay-1">
+          <div class="pain__card-num">06</div>
+          <p class="pain__card-text">"J'ai souvent des crampes."</p>
+          <p class="pain__card-sub">Un déséquilibre électrolytique qui gâche tout. La régularité des apports fait la différence.</p>
+        </div>
+        <div class="pain__card reveal reveal-delay-2">
+          <div class="pain__card-num">07</div>
+          <p class="pain__card-text">"Je saute des entraînements parce que je suis fatigué."</p>
+          <p class="pain__card-sub">Un jour. Puis deux. Puis une semaine. La routine s'effondre. NINETY empêche cette rupture.</p>
+        </div>
+        <div class="pain__card reveal reveal-delay-3">
+          <div class="pain__card-num">08</div>
+          <p class="pain__card-text">"Je n'arrive pas à maintenir une routine."</p>
+          <p class="pain__card-sub">Les résultats viennent des centaines de séances qui s'accumulent. On vous aide à les faire toutes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── METHOD ─────────────────────────────────────── -->
+  <section class="method section" id="method" aria-labelledby="method-heading">
+    <div class="container">
+      <div class="method__header">
+        <p class="section-label reveal">La méthode NINETY</p>
+        <h2 class="section-title reveal reveal-delay-1" id="method-heading">
+          Trois temps.<br><em>Un cycle complet.</em>
+        </h2>
+      </div>
+      <div class="method__steps">
+
+        <div class="method__step method__step--start reveal">
+          <div class="method__step-accent" aria-hidden="true"></div>
+          <span class="method__step-tag">Avant l'effort</span>
+          <h3 class="method__step-name">START</h3>
+          <p class="method__step-timing">T − 30 minutes</p>
+          <p class="method__step-body">
+            Votre signal de départ. START prépare votre corps et votre esprit à la séance qui vient.
+            Énergie, concentration, circulation — tout s'active avant même d'enfiler vos chaussures.
+          </p>
+          <div class="method__product-pill">
+            <div class="method__product-visual" aria-hidden="true">START</div>
+            <p class="method__step-gummies">30 gummies · 1 par séance</p>
+          </div>
+        </div>
+
+        <div class="method__step method__step--flow reveal reveal-delay-1">
+          <div class="method__step-accent" aria-hidden="true"></div>
+          <span class="method__step-tag">Pendant l'effort</span>
+          <h3 class="method__step-name">FLOW</h3>
+          <p class="method__step-timing">Pendant la séance</p>
+          <p class="method__step-body">
+            Restez dans la zone. FLOW maintient votre niveau d'hydratation et compense les pertes minérales
+            en cours d'effort. Plus de baisse de régime à mi-séance.
+          </p>
+          <div class="method__product-pill">
+            <div class="method__product-visual" aria-hidden="true">FLOW</div>
+            <p class="method__step-gummies">30 gummies · 1 par séance</p>
+          </div>
+        </div>
+
+        <div class="method__step method__step--reset reveal reveal-delay-2">
+          <div class="method__step-accent" aria-hidden="true"></div>
+          <span class="method__step-tag">Après l'effort</span>
+          <h3 class="method__step-name">RESET</h3>
+          <p class="method__step-timing">Dans l'heure qui suit</p>
+          <p class="method__step-body">
+            La séance est finie. Le travail ne fait que commencer. RESET active la récupération musculaire
+            et favorise un sommeil réparateur pour que demain soit aussi bien que aujourd'hui.
+          </p>
+          <div class="method__product-pill">
+            <div class="method__product-visual" aria-hidden="true">RESET</div>
+            <p class="method__step-gummies">30 gummies · 1 par séance</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRODUCTS ───────────────────────────────────── -->
+  <section class="products section" id="products" aria-labelledby="products-heading">
+    <div class="container">
+      <div class="products__header">
+        <div>
+          <p class="section-label reveal">La collection</p>
+          <h2 class="section-title reveal reveal-delay-1" id="products-heading">
+            Les trois<br><em>produits.</em>
+          </h2>
+        </div>
+        <p class="products__header-right reveal reveal-delay-2">
+          Chaque produit est formulé pour un moment précis.
+          Ensemble, ils constituent une routine complète de 90 jours.
+        </p>
+      </div>
+
+      <div class="products__grid">
+
+        <!-- START -->
+        <article class="product-card product-card--start reveal">
+          <div class="product-card__visual">
+            <div class="product-card__jar">
+              <!-- Jar illustration SVG -->
+              <svg class="jar-svg" viewBox="0 0 180 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="40" y="60" width="100" height="130" rx="12" fill="#F0C9B8" opacity="0.6"/>
+                <rect x="40" y="60" width="100" height="130" rx="12" stroke="#0D0D0D" stroke-width="1.2"/>
+                <rect x="44" y="80" width="92" height="4" fill="#0D0D0D" opacity="0.08"/>
+                <rect x="50" y="40" width="80" height="28" rx="6" fill="#EDE9E1"/>
+                <rect x="50" y="40" width="80" height="28" rx="6" stroke="#0D0D0D" stroke-width="1.2"/>
+                <text x="90" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="600" letter-spacing="3" fill="#0D0D0D" opacity="0.5">NINETY</text>
+                <text x="90" y="130" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="300" fill="#0D0D0D">START</text>
+                <text x="90" y="152" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" letter-spacing="2" fill="#0D0D0D" opacity="0.4">AVANT L'EFFORT</text>
+                <text x="90" y="175" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.5" letter-spacing="1" fill="#0D0D0D" opacity="0.35">30 GUMMIES</text>
+                <!-- gummy dots -->
+                <circle cx="72" cy="192" r="5" fill="#F0C9B8" stroke="#0D0D0D" stroke-width="0.8"/>
+                <circle cx="86" cy="195" r="5" fill="#F0C9B8" stroke="#0D0D0D" stroke-width="0.8"/>
+                <circle cx="100" cy="192" r="5" fill="#F0C9B8" stroke="#0D0D0D" stroke-width="0.8"/>
+                <circle cx="114" cy="195" r="4" fill="#F0C9B8" stroke="#0D0D0D" stroke-width="0.8"/>
+              </svg>
+            </div>
+            <div class="product-card__badge">START</div>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__name">START</h3>
+            <p class="product-card__timing">Avant l'effort · T−30 min</p>
+            <p class="product-card__desc">Prépare le corps et l'esprit à la séance. Énergie, focus et activation musculaire.</p>
+            <ul class="product-card__benefits" aria-label="Bénéfices">
+              <li class="product-card__benefit"><span class="benefit-dot" aria-hidden="true"></span>Boost d'énergie naturel</li>
+              <li class="product-card__benefit"><span class="benefit-dot" aria-hidden="true"></span>Concentration et focus</li>
+              <li class="product-card__benefit"><span class="benefit-dot" aria-hidden="true"></span>Activation musculaire</li>
+            </ul>
+            <div class="product-card__footer">
+              <div>
+                <div class="product-card__price">29 €</div>
+                <div class="product-card__qty">30 gummies</div>
+              </div>
+              <button class="product-card__add" aria-label="Ajouter START au panier">
+                Ajouter
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                  <path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- FLOW -->
+        <article class="product-card product-card--flow reveal reveal-delay-1">
+          <div class="product-card__visual">
+            <div class="product-card__jar">
+              <svg class="jar-svg" viewBox="0 0 180 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="40" y="60" width="100" height="130" rx="12" fill="#C8D9C8" opacity="0.6"/>
+                <rect x="40" y="60" width="100" height="130" rx="12" stroke="#0D0D0D" stroke-width="1.2"/>
+                <rect x="44" y="80" width="92" height="4" fill="#0D0D0D" opacity="0.08"/>
+                <rect x="50" y="40" width="80" height="28" rx="6" fill="#EDE9E1"/>
+                <rect x="50" y="40" width="80" height="28" rx="6" stroke="#0D0D0D" stroke-width="1.2"/>
+                <text x="90" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="600" letter-spacing="3" fill="#0D0D0D" opacity="0.5">NINETY</text>
+                <text x="90" y="130" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="300" fill="#0D0D0D">FLOW</text>
+                <text x="90" y="152" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" letter-spacing="2" fill="#0D0D0D" opacity="0.4">PENDANT L'EFFORT</text>
+                <text x="90" y="175" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.5" letter-spacing="1" fill="#0D0D0D" opacity="0.35">30 GUMMIES</text>
+                <circle cx="72" cy="192" r="5" fill="#C8D9C8" stroke="#0D0D0D" stroke-width="0.8"/>
+                <circle cx="86" cy="195" r="5" fill="#C8D9C8" stroke="#0D0D0D" stroke-width="0.8"/>
+                <circle cx="100" cy="192" r="5" fill="#C8D9C8" stroke="#0D0D0D" stroke-width="0.8"/>
+                <circle cx="114" cy="195" r="4" fill="#C8D9C8" stroke="#0D0D0D" stroke-width="0.8"/>
+              </svg>
+            </div>
+            <div class="product-card__badge">FLOW</div>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__name">FLOW</h3>
+            <p class="product-card__timing">Pendant l'effort</p>
+            <p class="product-card__desc">Maintient le niveau d'hydratation et compense les pertes minérales en cours d'effort.</p>
+            <ul class="product-card__benefits" aria-label="Bénéfices">
+              <li class="product-card__benefit"><span class="benefit-dot" aria-hidden="true"></span>Hydratation optimale</li>
+              <li class="product-card__benefit"><span class="benefit-dot" aria-hidden="true"></span>Électrolytes essentiels</li>
+              <li class="product-card__benefit"><span class="benefit-dot" aria-hidden="true"></span>Prévention des crampes</li>
+            </ul>
+            <div class="product-card__footer">
+              <div>
+                <div class="product-card__price">29 €</div>
+                <div class="product-card__qty">30 gummies</div>
+              </div>
+              <button class="product-card__add" aria-label="Ajouter FLOW au panier">
+                Ajouter
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                  <path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- RESET -->
+        <article class="product-card product-card--reset reveal reveal-delay-2">
+          <div class="product-card__visual">
+            <div class="product-card__jar">
+              <svg class="jar-svg" viewBox="0 0 180 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="40" y="60" width="100" height="130" rx="12" fill="#EDE9E1" opacity="0.8"/>
+                <rect x="40" y="60" width="100" height="130" rx="12" stroke="#0D0D0D" stroke-width="1.2"/>
+                <rect x="44" y="80" width="92" height="4" fill="#0D0D0D" opacity="0.08"/>
+                <rect x="50" y="40" width="80" height="28" rx="6" fill="#EDE9E1"/>
+                <rect x="50" y="40" width="80" height="28" rx="6" stroke="#0D0D0D" stroke-width="1.2"/>
+                <text x="90" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="600" letter-spacing="3" fill="#0D0D0D" opacity="0.5">NINETY</text>
+                <text x="90" y="130" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="300" fill="#0D0D0D">RESET</text>
+                <text x="90" y="152" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" letter-spacing="2" fill="#0D0D0D" opacity="0.4">APRÈS L'EFFORT</text>
+                <text x="90" y="175" text-anchor="middle" font-family="Inter, sans-serif" font-size="6.5" letter-spacing="1" fill="#0D0D0D" opacity="0.35">30 GUMMIES</text>
+                <circle cx="72" cy="192" r="5" fill="#D4D0C8" stroke="#0D0D0D" stroke-width="0.8"/>
+                <circle cx="86" cy="195" r="5" fill="#D4D0C8" stroke="#0D0D0D" stroke-width="0.8"/>
+                <circle cx="100" cy="192" r="5" fill="#D4D0C8" stroke="#0D0D0D" stroke-width="0.8"/>
+                <circle cx="114" cy="195" r="4" fill="#D4D0C8" stroke="#0D0D0D" stroke-width="0.8"/>
+              </svg>
+            </div>
+            <div class="product-card__badge">RESET</div>
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__name">RESET</h3>
+            <p class="product-card__timing">Après l'effort · Dans l'heure</p>
+            <p class="product-card__desc">Active la récupération musculaire et prépare votre prochain effort. La séance de demain se joue ce soir.</p>
+            <ul class="product-card__benefits" aria-label="Bénéfices">
+              <li class="product-card__benefit"><span class="benefit-dot" aria-hidden="true"></span>Récupération musculaire</li>
+              <li class="product-card__benefit"><span class="benefit-dot" aria-hidden="true"></span>Sommeil réparateur</li>
+              <li class="product-card__benefit"><span class="benefit-dot" aria-hidden="true"></span>Réduction des courbatures</li>
+            </ul>
+            <div class="product-card__footer">
+              <div>
+                <div class="product-card__price">29 €</div>
+                <div class="product-card__qty">30 gummies</div>
+              </div>
+              <button class="product-card__add" aria-label="Ajouter RESET au panier">
+                Ajouter
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                  <path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── THE PROMISE ────────────────────────────────── -->
+  <section class="promise section" id="promise" aria-labelledby="promise-heading">
+    <div class="container">
+      <div class="promise__inner">
+        <div class="promise__content">
+          <p class="section-label reveal">La promesse</p>
+          <div class="promise__big-num reveal reveal-delay-1" aria-hidden="true">90</div>
+          <h2 class="promise__title reveal reveal-delay-2" id="promise-heading">
+            Les résultats viennent<br>
+            <em>des centaines de séances<br>qui s'accumulent.</em>
+          </h2>
+          <p class="promise__body reveal reveal-delay-3">
+            Nous ne promettons pas de battre des records.
+            Nous promettons d'être là pour que vous puissiez faire la séance de demain.
+            Et après-demain. Et dans 90 jours.
+          </p>
+          <div class="promise__timeline reveal reveal-delay-4">
+            <div class="promise__phase">
+              <div class="promise__phase-num">J01</div>
+              <div class="promise__phase-content">
+                <div class="promise__phase-title">La première semaine</div>
+                <div class="promise__phase-desc">Votre corps s'adapte. Vous sentez la différence dans votre énergie avant et après les séances.</div>
+              </div>
+            </div>
+            <div class="promise__phase">
+              <div class="promise__phase-num">J30</div>
+              <div class="promise__phase-content">
+                <div class="promise__phase-title">Un mois de routine</div>
+                <div class="promise__phase-desc">La récupération s'améliore. Le gap entre deux séances se réduit. La constance s'installe.</div>
+              </div>
+            </div>
+            <div class="promise__phase">
+              <div class="promise__phase-num">J90</div>
+              <div class="promise__phase-content">
+                <div class="promise__phase-title">Le cycle complet</div>
+                <div class="promise__phase-desc">Votre corps et votre esprit ont intégré la routine. Le sport fait partie de qui vous êtes.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="promise__visual reveal reveal-delay-2">
+          <div class="promise__visual-bg">
+            <div class="promise__visual-manifesto">
+              Encore<br><em>demain.</em><br>Encore la<br>semaine<br>prochaine.
+            </div>
+            <div class="promise__visual-badge">Stay in the Game</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ───────────────────────────────── -->
+  <section class="testimonials section" id="testimonials" aria-labelledby="testimonials-heading">
+    <div class="container">
+      <div class="testimonials__header">
+        <p class="section-label reveal">Ce qu'ils disent</p>
+        <h2 class="section-title reveal reveal-delay-1" id="testimonials-heading">
+          Ils sont<br><em>restés dans le jeu.</em>
+        </h2>
+      </div>
+      <div class="testimonials__grid">
+
+        <div class="testi-card testi-card--featured reveal">
+          <div class="testi-stars" aria-label="5 étoiles">
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+          </div>
+          <blockquote class="testi-quote">
+            "Je fais du Hyrox depuis deux ans. Les deux derniers mois avec NINETY, je n'ai sauté aucun entraînement. Ma récupération a complètement changé. Je me lève sans courbatures. C'est la différence entre continuer et tout arrêter."
+          </blockquote>
+          <div class="testi-author">
+            <div class="testi-author-name">Mathieu D.</div>
+            <div class="testi-author-meta">Hyrox · 34 ans · Paris</div>
+          </div>
+          <div class="testi-tag">90 jours · Cycle complet</div>
+        </div>
+
+        <div class="testi-card reveal reveal-delay-1">
+          <div class="testi-stars" aria-label="5 étoiles">
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+          </div>
+          <blockquote class="testi-quote">
+            "FLOW pendant mes trails a changé la donne. Plus de crampes au 25e km."
+          </blockquote>
+          <div class="testi-author">
+            <div class="testi-author-name">Claire M.</div>
+            <div class="testi-author-meta">Trail running · 29 ans</div>
+          </div>
+        </div>
+
+        <div class="testi-card reveal reveal-delay-2">
+          <div class="testi-stars" aria-label="5 étoiles">
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+          </div>
+          <blockquote class="testi-quote">
+            "Le design du packaging est beau. Mais surtout, ça marche."
+          </blockquote>
+          <div class="testi-author">
+            <div class="testi-author-name">Antoine R.</div>
+            <div class="testi-author-meta">CrossFit · 38 ans · Lyon</div>
+          </div>
+        </div>
+
+        <div class="testi-card reveal reveal-delay-1">
+          <div class="testi-stars" aria-label="5 étoiles">
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+          </div>
+          <blockquote class="testi-quote">
+            "Enfin une marque qui parle à ceux qui courent après le boulot, pas à ceux qui vivent à la salle."
+          </blockquote>
+          <div class="testi-author">
+            <div class="testi-author-name">Sophie L.</div>
+            <div class="testi-author-meta">Running · Padel · 31 ans</div>
+          </div>
+        </div>
+
+        <div class="testi-card reveal reveal-delay-2">
+          <div class="testi-stars" aria-label="5 étoiles">
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+            <svg class="star" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.4 3.3 12.3l.7-4.1-3-2.9 4.2-.7z" fill="currentColor"/></svg>
+          </div>
+          <blockquote class="testi-quote">
+            "J'avais arrêté le cyclisme 3 mois. RESET m'a permis de relancer ma récupération dès la première semaine."
+          </blockquote>
+          <div class="testi-author">
+            <div class="testi-author-name">Thomas B.</div>
+            <div class="testi-author-meta">Cyclisme · 36 ans · Bordeaux</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BUNDLE / CTA ───────────────────────────────── -->
+  <section class="bundle section" id="bundle" aria-labelledby="bundle-heading">
+    <div class="container">
+      <div class="bundle__inner">
+        <div class="bundle__visual">
+          <div class="bundle__products-row">
+            <div class="bundle__product-card">
+              <div class="bundle__product-circle bundle__product-circle--start">START</div>
+              <div class="bundle__product-name">START</div>
+              <div class="bundle__product-sub">Avant · 30g</div>
+            </div>
+            <div class="bundle__product-card">
+              <div class="bundle__product-circle bundle__product-circle--flow">FLOW</div>
+              <div class="bundle__product-name">FLOW</div>
+              <div class="bundle__product-sub">Pendant · 30g</div>
+            </div>
+            <div class="bundle__product-card">
+              <div class="bundle__product-circle bundle__product-circle--reset">RESET</div>
+              <div class="bundle__product-name">RESET</div>
+              <div class="bundle__product-sub">Après · 30g</div>
+            </div>
+          </div>
+          <div class="bundle__arrow">↓ La méthode complète ↓</div>
+          <div class="bundle__total">
+            <div>
+              <div class="bundle__total-label">Pack 90 jours</div>
+              <div class="bundle__total-price">79 €</div>
+            </div>
+            <div class="bundle__total-save">Économisez 8 €</div>
+          </div>
+        </div>
+
+        <div class="bundle__content">
+          <p class="section-label reveal">Le pack complet</p>
+          <h2 class="section-title reveal reveal-delay-1" id="bundle-heading">
+            Commencez<br><em>votre méthode<br>90 jours.</em>
+          </h2>
+          <ul class="bundle__promise-list reveal reveal-delay-2" aria-label="Ce qui est inclus">
+            <li class="bundle__promise-item">
+              <svg class="bundle__promise-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="9" stroke="#5C7A5C" stroke-width="1.2"/>
+                <path d="M6 10l3 3 5-5" stroke="#5C7A5C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="bundle__promise-text">START + FLOW + RESET — les 3 produits du cycle complet</span>
+            </li>
+            <li class="bundle__promise-item">
+              <svg class="bundle__promise-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="9" stroke="#5C7A5C" stroke-width="1.2"/>
+                <path d="M6 10l3 3 5-5" stroke="#5C7A5C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="bundle__promise-text">90 gummies au total — 30 séances accompagnées de bout en bout</span>
+            </li>
+            <li class="bundle__promise-item">
+              <svg class="bundle__promise-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="9" stroke="#5C7A5C" stroke-width="1.2"/>
+                <path d="M6 10l3 3 5-5" stroke="#5C7A5C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="bundle__promise-text">Livraison offerte en France métropolitaine</span>
+            </li>
+            <li class="bundle__promise-item">
+              <svg class="bundle__promise-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="9" stroke="#5C7A5C" stroke-width="1.2"/>
+                <path d="M6 10l3 3 5-5" stroke="#5C7A5C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="bundle__promise-text">Satisfait ou remboursé sous 30 jours</span>
+            </li>
+          </ul>
+          <div class="bundle__cta-group reveal reveal-delay-3">
+            <button class="btn-large" type="button">
+              Commander le Pack 90 jours — 79 €
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M1 8h14M8 1l7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <p class="bundle__note">
+              Ou achetez chaque produit séparément à 29 € l'unité.<br>
+              Paiement sécurisé · Livraison 2–4 jours ouvrés
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────── -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__top">
+        <div>
+          <div class="footer__brand-name">NINETY</div>
+          <p class="footer__brand-tagline">
+            La routine qui vous<br>garde dans le jeu.
+          </p>
+          <div class="footer__social" aria-label="Réseaux sociaux">
+            <a href="#" class="footer__social-link" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <circle cx="12" cy="12" r="5"/>
+                <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+              </svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="TikTok">
+              <svg width="14" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+              </svg>
+            </a>
+            <a href="#" class="footer__social-link" aria-label="Strava">
+              <svg width="14" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2L8 14h4l-2 8 8-10h-5z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="footer__col-title">Produits</div>
+          <ul class="footer__col-links" role="list">
+            <li><a href="#products">START</a></li>
+            <li><a href="#products">FLOW</a></li>
+            <li><a href="#products">RESET</a></li>
+            <li><a href="#bundle">Pack 90 jours</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">La marque</div>
+          <ul class="footer__col-links" role="list">
+            <li><a href="#method">La Méthode</a></li>
+            <li><a href="#promise">Notre Promesse</a></li>
+            <li><a href="#">Notre Histoire</a></li>
+            <li><a href="#">Ingrédients</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title">Support</div>
+          <ul class="footer__col-links" role="list">
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Livraison</a></li>
+            <li><a href="#">Retours</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2024 NINETY. Tous droits réservés.</span>
+        <span>
+          <a href="#">Mentions légales</a> ·
+          <a href="#">Politique de confidentialité</a> ·
+          <a href="#">CGV</a>
+        </span>
+        <span>Made in France</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── NAV: scroll behavior ──────────────────────────
+    const nav = document.getElementById('nav');
+    const banner = document.querySelector('.banner');
+    const bannerH = banner ? banner.offsetHeight : 0;
+
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > bannerH + 10);
+    }, { passive: true });
+
+    // ── NAV: mobile menu ──────────────────────────────
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    burger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      burger.classList.toggle('open', isOpen);
+      burger.setAttribute('aria-expanded', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        burger.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // ── INTERSECTION OBSERVER: reveal on scroll ───────
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // ── HERO: parallax for background number ─────────
+    const heroBgNum = document.querySelector('.hero__bg-number');
+    if (heroBgNum && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY * 0.25;
+        heroBgNum.style.transform = `translate(-50%, calc(-50% + ${y}px))`;
+      }, { passive: true });
+    }
+
+    // ── MARQUEE: pause on hover ───────────────────────
+    const marqueeTrack = document.querySelector('.marquee-track');
+    if (marqueeTrack) {
+      marqueeTrack.addEventListener('mouseenter', () => {
+        marqueeTrack.style.animationPlayState = 'paused';
+      });
+      marqueeTrack.addEventListener('mouseleave', () => {
+        marqueeTrack.style.animationPlayState = 'running';
+      });
+    }
+
+    // ── KEYBOARD: escape closes mobile menu ──────────
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+        mobileMenu.classList.remove('open');
+        burger.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+        burger.focus();
+      }
+    });
+  </script>
+</body>
+</html>
